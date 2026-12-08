@@ -55,8 +55,13 @@ const GAME_CONFIG = {
   mode: "normal" as GameMode,
 }
 
+const getModeFromUrl = (): GameMode => {
+  const queryMode = new URLSearchParams(window.location.search).get("mode")
+  return queryMode === "special" ? "special" : GAME_CONFIG.mode
+}
+
 function App() {
-  const [mode, setMode] = useState<GameMode>(GAME_CONFIG.mode)
+  const [mode, setMode] = useState<GameMode>(getModeFromUrl)
   const modeRef = useRef(mode)
   const [board, setBoard] = useState(boardDefault)
   const [boardStatus, setBoardStatus] = useState(boardStatusDefault)
@@ -88,7 +93,7 @@ function App() {
     })
   }, [])
 
-  const resetGame = (nextMode: GameMode = GAME_CONFIG.mode) => {
+  const resetGame = (nextMode: GameMode = modeRef.current) => {
     modeRef.current = nextMode
     setMode(nextMode)
     setBoard(boardDefault.map((row) => [...row]))
